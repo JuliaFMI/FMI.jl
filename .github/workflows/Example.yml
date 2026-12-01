@@ -52,6 +52,7 @@ jobs:
       # required, as newer versions of nbconvert create multiple ouput cells for graphics outputs (eg. plots).
       # "--to markdown" fails to select the correct way to include those afterwards and prints the svg contents directly into the md file instead of linking them as !(svg)[...]
       # if the text/html output of the plot is removed, "--to markdown" links the svgs correctly afterwards
+      # (this also applies to text/html outputs with inline PNGs, as Plots.jl creates them)
       - name: "Sanitize notebook outputs"
         run: |
           julia -e '
@@ -106,6 +107,9 @@ jobs:
             end
 
             search_and_remove!(data, "text/html", "<?xml ")
+            # Plots.jl also renders figures as text/html with an inline base64 PNG image, which Documenter
+            # prints as text instead of rendering it. Without it, the extracted SVGs are linked instead.
+            search_and_remove!(data, "text/html", "data:image/png;base64")
             strip_ansi!(data, Regex("\u001b\\[[0-9;?]*[A-Za-z]"))
             tmp = joinpath("examples", "jupyter-src", "tmp_${{ matrix.file-name }}.ipynb")
             open(tmp, "w") do io
