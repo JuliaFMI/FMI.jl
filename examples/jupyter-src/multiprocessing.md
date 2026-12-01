@@ -96,9 +96,14 @@ workers()
 ```
 
     Hello World!
-          From worker 2:	Hello World!
-          From worker 3:	Hello World!
     
+
+          From worker 2:	Hello World!
+
+    
+    
+
+          From worker 3:	Hello World!
 
 ### Simulation setup
 
@@ -114,26 +119,29 @@ batchSize = 16
 input_values = collect(collect.(eachrow(rand(batchSize,2))))
 ```
 
+    
+    
+
 
 
 
     16-element Vector{Vector{Float64}}:
-     [0.08233871159745654, 0.12449227319747291]
-     [0.22104442418672965, 0.8222053447060007]
-     [0.7566449013514509, 0.694905241707605]
-     [0.5531822092846187, 0.21527450990879304]
-     [0.5012278737348452, 0.6817106884740023]
-     [0.977490356513493, 0.8681508999794321]
-     [0.3128835023342942, 0.24145171305920643]
-     [0.05396808275882903, 0.22894107868283464]
-     [0.6940779735513647, 0.14865807256031882]
-     [0.3311318561674551, 0.49015440873801963]
-     [0.07970593783965141, 0.2929713746632324]
-     [0.3662767458701133, 0.7741557871304677]
-     [0.33701640914538034, 0.7340390845175944]
-     [0.18926895631270035, 0.1962609198826195]
-     [0.7992080507285637, 0.5804588864231888]
-     [0.4299364287254044, 0.8658070758256847]
+     [0.40521764226945145, 0.23327283662719933]
+     [0.8323227772095153, 0.4758646081610993]
+     [0.29380600554147507, 0.5098479549542063]
+     [0.8994574754502147, 0.941913147539879]
+     [0.1373028762050693, 0.9955032867976014]
+     [0.5089687716862621, 0.05402465538246193]
+     [0.34404708639833337, 0.6691447970107662]
+     [0.24503173537501155, 0.7449620909645854]
+     [0.7057160516134567, 0.20873747580566182]
+     [0.16522525017600476, 0.8415957073108252]
+     [0.8164684832562112, 0.8692635017494458]
+     [0.9659698276695927, 0.3004520661272936]
+     [0.00024767061263009094, 0.7319099552567739]
+     [0.11304272357914436, 0.517762439776984]
+     [0.10113067570288148, 0.7168327977245327]
+     [0.6668718542783716, 0.5467456690023702]
 
 
 
@@ -177,13 +185,13 @@ Running a single evaluation is pretty quick, therefore the speed can be better t
 
 
     BenchmarkTools.Trial: 3 samples with 1 evaluation per sample.
-     Range (min … max):  1.820 s …   1.849 s  ┊ GC (min … max): 0.06% … 0.40%
-     Time  (median):     1.831 s              ┊ GC (median):    0.36%
-     Time  (mean ± σ):   1.833 s ± 14.482 ms  ┊ GC (mean ± σ):  0.27% ± 0.19%
+     Range (min … max):  1.812 s …   1.833 s  ┊ GC (min … max): 0.42% … 0.39%
+     Time  (median):     1.814 s              ┊ GC (median):    0.39%
+     Time  (mean ± σ):   1.820 s ± 11.635 ms  ┊ GC (mean ± σ):  0.29% ± 0.20%
     
-      █                    █                                  █  
-      █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
-      1.82 s         Histogram: frequency by time        1.85 s <
+      █   █                                                   █  
+      █▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
+      1.81 s         Histogram: frequency by time        1.83 s <
     
      Memory estimate: 64.21 MiB, allocs estimate: 4201025.
 
@@ -205,7 +213,7 @@ println("Single Threaded")
 
 
     BenchmarkTools.Trial: 1 sample with 1 evaluation per sample.
-     Single result which took 29.229 s (0.08% GC) to evaluate,
+     Single result which took 29.092 s (0.08% GC) to evaluate,
      with a memory estimate of 1.00 GiB, over 67216388 allocations.
 
 
@@ -221,14 +229,16 @@ println("Multi Threaded")
 ```
 
     Multi Threaded
+
+    
     
 
 
 
 
     BenchmarkTools.Trial: 1 sample with 1 evaluation per sample.
-     Single result which took 15.838 s (0.00% GC) to evaluate,
-     with a memory estimate of 124.14 KiB, over 2347 allocations.
+     Single result which took 15.672 s (0.00% GC) to evaluate,
+     with a memory estimate of 124.17 KiB, over 2355 allocations.
 
 
 
