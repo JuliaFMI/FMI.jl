@@ -137,7 +137,7 @@ c = fmi2Instantiate!(fmu; loggingOn=true)
 
     FMU:            IO
         InstanceName:   IO
-        Address:        Ptr{Nothing} @0x000001fe712e62c0
+        Address:        Ptr{Nothing} @0x000002bac7e96a90
         State:          0
         Logging:        true
         FMU time:       -Inf
@@ -256,7 +256,7 @@ paramsVal = generateRandomNumbers()
 
 
 
-    (62.89978234881749, false, 69, "Random number 48.49977587879006!")
+    (15.466723174098718, false, 64, "Random number 27.989510310932253!")
 
 
 
@@ -352,8 +352,8 @@ simData = simulate(c, (tStart, tStop); recordValues=params[1:3], saveat=tSave,
     	Save values: 0
     	Steps completed: 0
     Values [2]:
-    	0.0	(62.89978234881749, 0.0, 69.0)
-    	1.0	(62.89978234881749, 0.0, 69.0)
+    	0.0	(15.466723174098718, 0.0, 64.0)
+    	1.0	(15.466723174098718, 0.0, 64.0)
     Events [0]:
     
 
@@ -387,7 +387,7 @@ rndReal, rndBoolean, rndInteger, rndString = generateRandomNumbers()
 
 
 
-    (17.450573114218116, false, 51, "Random number 94.17009577702015!")
+    (83.20683060992704, true, 86, "Random number 12.951773712486558!")
 
 
 
@@ -473,8 +473,8 @@ simData = simulate(c, (tStart, tStop); recordValues=params[1:3], saveat=tSave,
     	Save values: 0
     	Steps completed: 0
     Values [2]:
-    	0.0	(17.450573114218116, 0.0, 51.0)
-    	1.0	(17.450573114218116, 0.0, 51.0)
+    	0.0	(83.20683060992704, 1.0, 86.0)
+    	1.0	(83.20683060992704, 1.0, 86.0)
     Events [0]:
     
 
