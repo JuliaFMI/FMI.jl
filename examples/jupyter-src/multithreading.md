@@ -101,7 +101,7 @@ input_values = collect(collect.(eachrow(rand(batchSize,2))))
 
 
     1-element Vector{Vector{Float64}}:
-     [0.813586657654022, 0.533915153252917]
+     [0.3437473918167736, 0.3735584965397599]
 
 
 
@@ -152,14 +152,14 @@ Running a single evaluation is pretty quick, therefore the speed can be better t
 
 
 
-    BenchmarkTools.Trial: 3 samples with 1 evaluation per sample.
-     Range (min … max):  1.832 s …   1.858 s  ┊ GC (min … max): 0.35% … 0.40%
-     Time  (median):     1.839 s              ┊ GC (median):    0.35%
-     Time  (mean ± σ):   1.843 s ± 13.455 ms  ┊ GC (mean ± σ):  0.27% ± 0.19%
+    BenchmarkTools.Trial: 5 samples with 1 evaluation per sample.
+     Range (min … max):  987.164 ms …   1.033 s  ┊ GC (min … max): 0.18% … 0.10%
+     Time  (median):        1.017 s              ┊ GC (median):    0.17%
+     Time  (mean ± σ):      1.016 s ± 17.672 ms  ┊ GC (mean ± σ):  0.31% ± 0.40%
     
-      █               █                                       █  
-      █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
-      1.83 s         Histogram: frequency by time        1.86 s <
+      █                                   █ █            █       █  
+      █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁█▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁█ ▁
+      987 ms          Histogram: frequency by time          1.03 s <
     
      Memory estimate: 64.21 MiB, allocs estimate: 4201025.
 
@@ -175,21 +175,19 @@ println("Single Threaded")
 ```
 
     Single Threaded
-
-    
     
 
 
 
 
-    BenchmarkTools.Trial: 3 samples with 1 evaluation per sample.
-     Range (min … max):  1.825 s …   1.850 s  ┊ GC (min … max): 0.06% … 0.12%
-     Time  (median):     1.826 s              ┊ GC (median):    0.06%
-     Time  (mean ± σ):   1.834 s ± 13.939 ms  ┊ GC (mean ± σ):  0.08% ± 0.04%
+    BenchmarkTools.Trial: 5 samples with 1 evaluation per sample.
+     Range (min … max):  993.408 ms …   1.037 s  ┊ GC (min … max): 0.08% … 0.17%
+     Time  (median):        1.000 s              ┊ GC (median):    0.17%
+     Time  (mean ± σ):      1.007 s ± 18.193 ms  ┊ GC (mean ± σ):  0.15% ± 0.05%
     
-      ██                                                      █  
-      ██▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
-      1.83 s         Histogram: frequency by time        1.85 s <
+      █        ▁           ▁                                     ▁  
+      █▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
+      993 ms          Histogram: frequency by time          1.04 s <
     
      Memory estimate: 64.21 MiB, allocs estimate: 4201028.
 
@@ -211,14 +209,14 @@ println("Multi Threaded")
 
 
 
-    BenchmarkTools.Trial: 3 samples with 1 evaluation per sample.
-     Range (min … max):  1.841 s …    1.842 s  ┊ GC (min … max): 0.06% … 0.05%
-     Time  (median):     1.841 s               ┊ GC (median):    0.06%
-     Time  (mean ± σ):   1.841 s ± 818.499 μs  ┊ GC (mean ± σ):  0.07% ± 0.03%
+    BenchmarkTools.Trial: 5 samples with 1 evaluation per sample.
+     Range (min … max):  997.841 ms …  1.014 s  ┊ GC (min … max): 0.17% … 0.17%
+     Time  (median):        1.004 s             ┊ GC (median):    0.17%
+     Time  (mean ± σ):      1.005 s ± 6.680 ms  ┊ GC (mean ± σ):  0.14% ± 0.05%
     
-      █              █                                         █  
-      █▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
-      1.84 s         Histogram: frequency by time         1.84 s <
+      █     █               █                    █              █  
+      █▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
+      998 ms          Histogram: frequency by time         1.01 s <
     
      Memory estimate: 64.21 MiB, allocs estimate: 4201043.
 
